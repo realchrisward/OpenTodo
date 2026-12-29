@@ -272,7 +272,7 @@ Auth column: **none** = public; **yes** = any session or token (a `read` token o
 | GET | `/api/v1/projects/{id}/public-links` | owner, admin of the project | active public links `{links:[…]}`, see [Public links](#public-links) |
 | POST | `/api/v1/projects/{id}/public-links` | owner, admin of the project, fresh | `{rights, name?, layout?, expiresInDays?}` → 201 the link with `link` (shown once) |
 | DELETE | `/api/v1/projects/{id}/public-links/{linkId}` | owner, admin of the project | revoke → 204 |
-| GET | `/api/v1/projects/{id}/gifts` | session, member | the project's [gift list](#gift-lists): `{active, reveal_on, for_me, hidden, purchases}` |
+| GET | `/api/v1/projects/{id}/gifts` | session, member | the project's [gift list](#gift-lists): `{active, reveal_on, recipient, for_me, hidden, purchases}` |
 | PUT | `/api/v1/projects/{id}/gifts` | session, owner to turn on, then the person it is for | `{active, reveal_on}` → 200 the gift list; 400 `bad_reveal_date`, 409 `reveal_only_later` |
 | PUT | `/api/v1/projects/{id}/gifts/{taskId}` | session, member | mark an item purchased, viewers included → 200 the gift list; 403 for the person the list is for, 409 `already_purchased`, `not_a_gift_list` |
 | DELETE | `/api/v1/projects/{id}/gifts/{taskId}` | session, the buyer | take your own mark back → 200 the gift list |
@@ -2020,7 +2020,7 @@ curl -sS -X POST "$OT/api/v1/habits/<habit>/log" -H "Authorization: Bearer $TOKE
 
 A gift list (OpenSpec `gift-lists`) is a project whose members mark what they bought, for someone who sees it later. The owner who turns it on is the person it is for, and stays so when the project changes owner. Purchases are server state, never in the operation log, history or the account export. Every route needs a session: an API token of any scope is refused with 403, and so is a demo instance (`demo_restricted`). Someone who is not a member gets `404 not_found`.
 
-`active` says whether the list is on, `reveal_on` is a `YYYY-MM-DD` date (empty for a project that never was a gift list) and `for_me` says the list is yours. An entry of `purchases` is `{task_id, title, buyer, mine, created_at}`, where `buyer` is `{id, name, avatar_version}`, or `null` once that account is deleted, and `title` is the item's name when it was marked.
+`active` says whether the list is on, `reveal_on` is a `YYYY-MM-DD` date (empty for a project that never was a gift list) `recipient` is `{id, name}` of the person it is for and `for_me` says that is you. An entry of `purchases` is `{task_id, title, buyer, mine, created_at}`, where `buyer` is `{id, name, avatar_version}`, or `null` once that account is deleted, and `title` is the item's name when it was marked.
 
 Until `reveal_on` starts in their own time zone, the person the list is for gets `hidden: true` and no purchases, the same answer whether or not anything was bought. The date must be after today; once the project has been shared it only moves later. Turning the list off keeps purchases hidden until the date.
 

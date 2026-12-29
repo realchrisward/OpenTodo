@@ -51,6 +51,9 @@ type giftPurchase struct {
 type giftList struct {
 	Active   bool   `json:"active"`
 	RevealOn string `json:"reveal_on"`
+	// Recipient is the person the list is for, null for a project that never
+	// was a gift list.
+	Recipient *partnerPerson `json:"recipient"`
 	// ForMe says the caller is the recipient; Hidden that purchases are still
 	// secret for them, which is all they learn.
 	ForMe     bool           `json:"for_me"`
@@ -89,6 +92,7 @@ func (s *Server) writeGifts(w http.ResponseWriter, r *http.Request, l gifts.List
 	out := giftList{Active: l.Active, RevealOn: l.RevealOn, Purchases: []giftPurchase{}}
 	if exists {
 		today := s.seriesToday(r.Context(), l.RecipientID)
+		out.Recipient = &partnerPerson{ID: l.RecipientID, Name: l.RecipientName}
 		out.ForMe, out.Hidden = uid == l.RecipientID, l.HiddenFrom(uid, today)
 		if !out.Hidden {
 			list, err := s.gifts.Purchases(r.Context(), l, uid, today)

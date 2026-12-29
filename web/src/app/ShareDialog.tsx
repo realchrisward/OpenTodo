@@ -6,6 +6,7 @@ import { errorText } from '../lib/errorText'
 import { useAction } from '../lib/useAction'
 import { useLoaded } from '../lib/useLoaded'
 import { canManage, grantableRoles } from '../lib/sharing'
+import { useGiftList } from '../lib/gifts'
 import { requestSync } from '../lib/sync'
 import type { Membership, Project, ProjectRole } from '../lib/types'
 import { DEMO_RESTRICTED_NOTE, useDemo } from '../lib/demo'
@@ -54,7 +55,10 @@ export function ShareDialog({ project, userId, cached, section, onPublicLinks, o
   // A demo instance refuses every membership change (OpenSpec `demo-mode`): the dialog only lists members.
   const locked = useDemo() !== null
   const roles = locked ? [] : grantableRoles(myRole)
-  const [role, setRole] = useState<ProjectRole>('editor')
+  // Buyers of a gift list only need to see it, and a viewer cannot tick an item its recipient sees (gift-lists D6).
+  const gifts = useGiftList(project.id)
+  const [chosenRole, setRole] = useState<ProjectRole | null>(null)
+  const role = chosenRole ?? (gifts?.active ? 'viewer' : 'editor')
   const { busy, error, run: attempt } = useAction({
     describe: (err) => errorText(err, { capitalise: false, offline: t('The server could not be reached; sharing needs a connection.') }),
   })

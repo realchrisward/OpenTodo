@@ -25,7 +25,7 @@ var (
 
 // List is a project's gift settings.
 type List struct {
-	ProjectID, RecipientID, RevealOn string
+	ProjectID, RecipientID, RecipientName, RevealOn string
 
 	Active bool
 }
@@ -56,8 +56,9 @@ func New(db *sql.DB, now func() time.Time) *Service { return &Service{db: db, no
 // Get is the project's gift settings; ok is false for one that never was a
 // gift list.
 func (s *Service) Get(ctx context.Context, projectID string) (l List, ok bool, err error) {
-	err = s.db.QueryRowContext(ctx, `SELECT project_id, recipient_id, reveal_on, active FROM gift_lists WHERE project_id = ?`, projectID).
-		Scan(&l.ProjectID, &l.RecipientID, &l.RevealOn, &l.Active)
+	err = s.db.QueryRowContext(ctx, `SELECT g.project_id, g.recipient_id, COALESCE(NULLIF(u.name,''),u.email), g.reveal_on, g.active
+		FROM gift_lists g JOIN users u ON u.id = g.recipient_id WHERE g.project_id = ?`, projectID).
+		Scan(&l.ProjectID, &l.RecipientID, &l.RecipientName, &l.RevealOn, &l.Active)
 	if errors.Is(err, sql.ErrNoRows) {
 		return List{}, false, nil
 	}

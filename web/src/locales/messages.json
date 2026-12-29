@@ -91,10 +91,12 @@
     "web/src/app/routines/StepCard.tsx"
   ],
   "+{hidden} more": [
+    "web/src/app/calendar/DayColumn.tsx",
     "web/src/app/calendar/MonthDensityCells.tsx",
     "web/src/app/calendar/MonthWeek.tsx"
   ],
   "+{n}": [
+    "web/src/app/calendar/DayColumn.tsx",
     "web/src/app/calendar/DayMarks.tsx",
     "web/src/app/connections/ConnectionsGraph.tsx",
     "web/src/app/people/TodayPeople.tsx"
@@ -3290,6 +3292,9 @@
   "Buy me a coffee": [
     "web/src/app/WelcomeNote.tsx"
   ],
+  "Buyer": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "By conditions": [
     "web/src/app/people/CircleForm.tsx"
   ],
@@ -3302,6 +3307,9 @@
   "By weekday": [
     "web/src/app/habits/HabitPage.tsx",
     "web/src/app/habits/WeekdayChart.tsx"
+  ],
+  "By you": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "CSV files and other apps’ exports go through Settings → Data → Import.": [
     "web/src/app/TemplateDialogs.tsx"
@@ -3513,6 +3521,7 @@
     "web/src/app/encryptionShared.tsx",
     "web/src/app/filter/ConditionEditor.tsx",
     "web/src/app/focus/FocusParts.tsx",
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/goals/GoalForm.tsx",
     "web/src/app/goals/GoalPage.tsx",
     "web/src/app/habits/AmountDialog.tsx",
@@ -3611,6 +3620,9 @@
     "web/src/app/import/SwitchFromPicker.tsx",
     "web/src/page/TaskPageScreen.tsx"
   ],
+  "Change date": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Change email": [
     "web/src/app/profile/ProfileSection.tsx"
   ],
@@ -3637,6 +3649,9 @@
   ],
   "Change provider or key": [
     "web/src/app/assistant/AssistantDevice.tsx"
+  ],
+  "Change reveal date": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "Change task": [
     "web/src/app/focus/FocusView.tsx"
@@ -3889,6 +3904,9 @@
   ],
   "Choose a day": [
     "web/src/app/notes/DailyNote.tsx"
+  ],
+  "Choose a day after today.": [
+    "web/src/lib/i18n/errors.ts"
   ],
   "Choose a field": [
     "web/src/app/filter/ConditionEditor.tsx"
@@ -4544,6 +4562,7 @@
   "Complete {title}": [
     "web/src/app/RefChip.tsx",
     "web/src/app/TaskRow.tsx",
+    "web/src/app/calendar/DayColumn.tsx",
     "web/src/app/display/DisplayColumn.tsx",
     "web/src/app/focus/FocusParts.tsx",
     "web/src/app/notes/NoteTasks.tsx",
@@ -5462,6 +5481,7 @@
     "web/src/app/calendar/EventEditor.tsx",
     "web/src/app/editorCommands.ts",
     "web/src/app/filter/ConditionEditor.tsx",
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/goals/GoalPage.tsx",
     "web/src/app/people/InTouch.tsx",
     "web/src/app/review/CloseDay.tsx",
@@ -6413,6 +6433,9 @@
   ],
   "Download export with files (ZIP)": [
     "web/src/app/DataSettings.tsx"
+  ],
+  "Download purchases": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "Download your data": [
     "web/src/app/settingsSections.ts",
@@ -8610,6 +8633,20 @@
     "web/src/app/people/PersonForm.tsx",
     "web/src/app/people/PersonPage.tsx"
   ],
+  "Gift list": [
+    "web/src/app/ProjectHeader.tsx",
+    "web/src/app/gifts/GiftsPage.tsx",
+    "web/src/app/menus/useProjectMenu.tsx"
+  ],
+  "Gift list actions": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Gift lists need a connection.": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Gifts for {name}": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "GitHub’s public service.": [
     "web/src/app/IssueEditor.tsx"
   ],
@@ -10278,6 +10315,9 @@
     "web/src/app/EditorChrome.tsx",
     "web/src/app/editorCommands.ts"
   ],
+  "Item": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Items that already exist": [
     "web/src/app/ImportScreen.tsx"
   ],
@@ -11187,6 +11227,9 @@
   "Loading events": [
     "web/src/app/AuditPanel.tsx"
   ],
+  "Loading gift list": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Loading habit": [
     "web/src/app/habits/HabitPage.tsx",
     "web/src/app/habits/partners/PartnerPage.tsx"
@@ -11635,6 +11678,12 @@
   ],
   "Mark done": [
     "web/src/app/goals/GoalPage.tsx"
+  ],
+  "Mark purchased": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Mark purchased: {title}": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "Mark tasks Deep, Medium or Low and filter by the energy they need.": [
     "web/src/lib/settingsCopy.ts"
@@ -14070,6 +14119,9 @@
   "Nothing on a board: cards are not nested": [
     "web/src/lib/shortcuts.ts"
   ],
+  "Nothing on this list yet.": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Nothing open": [
     "web/src/app/ProjectsTable.tsx"
   ],
@@ -15245,7 +15297,7 @@
     "web/src/app/views/useDisplayKeys.ts"
   ],
   "Order changed": [
-    "web/src/lib/habitOrder.ts",
+    "web/src/lib/habitOrderMove.ts",
     "web/src/lib/undoActions.ts",
     "web/src/lib/viewOrderMove.ts"
   ],
@@ -16563,6 +16615,15 @@
     "web/src/app/notes/NotePageDialog.tsx",
     "web/src/app/task-detail/TaskPageDialog.tsx"
   ],
+  "Purchased by you: {title}. Take it back": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Purchases are revealed on {date}.": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Purchases stay hidden from {name} until {date}. {name} can still see ticks and comments.": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Purge history": [
     "web/src/app/EncryptionPanel.tsx"
   ],
@@ -17183,6 +17244,9 @@
   "Removed from a group": [
     "web/src/app/auditFormat.ts"
   ],
+  "Removed from the list": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Removed from “{project}” and {n, plural, one {# sub-project} other {# sub-projects}}.": [
     "web/src/app/ShareSubprojects.tsx"
   ],
@@ -17279,6 +17343,7 @@
     "web/src/app/PublicListScreen.tsx",
     "web/src/app/RefChip.tsx",
     "web/src/app/TaskRow.tsx",
+    "web/src/app/calendar/DayColumn.tsx",
     "web/src/app/display/DisplayColumn.tsx",
     "web/src/app/focus/FocusParts.tsx",
     "web/src/app/notes/NoteTasks.tsx",
@@ -17684,6 +17749,12 @@
   "Reusable list": [
     "web/src/app/menus/ListModeStep.tsx",
     "web/src/app/menus/listMenu.tsx"
+  ],
+  "Reveal date": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
+  "Revealed to {name} on {date}.": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "Reverse order": [
     "web/src/lib/shortcuts.ts"
@@ -18116,6 +18187,7 @@
     "web/src/app/calendar/FramesDialog.tsx",
     "web/src/app/desk/FormBuilder.tsx",
     "web/src/app/filter/ConditionEditor.tsx",
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/goals/GoalForm.tsx",
     "web/src/app/goals/GoalPage.tsx",
     "web/src/app/habits/AmountDialog.tsx",
@@ -19821,6 +19893,7 @@
     "web/src/app/WorkspaceActivity.tsx",
     "web/src/app/assistant/blocks/ActivityBlock.tsx",
     "web/src/app/assistant/blocks/TaskBlock.tsx",
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/habits/partners/usePartners.ts",
     "web/src/app/noteCommentsView.tsx",
     "web/src/app/notePresenceView.tsx",
@@ -19831,6 +19904,9 @@
   ],
   "Someone else": [
     "web/src/lib/method/groups.ts"
+  ],
+  "Someone else already marked this as purchased.": [
+    "web/src/lib/i18n/errors.ts"
   ],
   "Someone else organised this event": [
     "web/src/lib/calendarEventEdits.ts"
@@ -22752,6 +22828,9 @@
   "This list is public: anyone with the link can see it and tick items.": [
     "web/src/app/PublicListScreen.tsx"
   ],
+  "This list was shared, so its date can only move later.": [
+    "web/src/lib/i18n/errors.ts"
+  ],
   "This model reads images": [
     "web/src/app/assistant/AssistantSettings.tsx"
   ],
@@ -22888,6 +22967,10 @@
   ],
   "This project is kept away from assistants": [
     "web/src/app/assistant/AssistantPanel.tsx"
+  ],
+  "This project is not a gift list.": [
+    "web/src/app/gifts/GiftsPage.tsx",
+    "web/src/lib/i18n/errors.ts"
   ],
   "This project no longer exists.": [
     "web/src/app/display/DisplayScreen.tsx",
@@ -23876,6 +23959,9 @@
   "Turn off for {device}": [
     "web/src/app/routines/RoutinesDevice.tsx"
   ],
+  "Turn off gift list": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "Turn off the assistant": [
     "web/src/app/assistant/DisclosureNotice.tsx"
   ],
@@ -23905,6 +23991,9 @@
   ],
   "Turn on encryption": [
     "web/src/app/EncryptionPanel.tsx"
+  ],
+  "Turn on gift list": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "Turn on only what you use; everything else stays out of the way.": [
     "web/src/app/SettingsView.tsx"
@@ -24390,6 +24479,7 @@
     "web/src/app/focus/FocusSessions.tsx",
     "web/src/app/focus/startFocus.ts",
     "web/src/app/focus/useFocusTimer.ts",
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/goals/GoalsSidebar.tsx",
     "web/src/app/habits/AmountDialog.tsx",
     "web/src/app/habits/DayNoteDialog.tsx",
@@ -25774,6 +25864,9 @@
   "You are offline. Public links live on the server, so creating and revoking them needs a connection.": [
     "web/src/app/PublicLinksSection.tsx"
   ],
+  "You are offline. Purchases may be out of date.": [
+    "web/src/app/gifts/GiftsPage.tsx"
+  ],
   "You are offline. The download needs a connection to the server.": [
     "web/src/lib/settingsCopy.ts"
   ],
@@ -25866,6 +25959,9 @@
   ],
   "You ran it": [
     "web/src/app/routines/RunHistory.tsx"
+  ],
+  "You see what others bought from this day. On a shared list it can only move later.": [
+    "web/src/app/gifts/GiftsPage.tsx"
   ],
   "You seem to be offline": [
     "web/src/app/EmailScreens.tsx",
@@ -29325,6 +29421,7 @@
     "web/src/lib/rules/inbox.ts"
   ],
   "{n, plural, one {# item} other {# items}}": [
+    "web/src/app/gifts/GiftsPage.tsx",
     "web/src/app/routines/RunHistory.tsx",
     "web/src/lib/history.ts",
     "web/src/ui/patterns/Sidebar.tsx"

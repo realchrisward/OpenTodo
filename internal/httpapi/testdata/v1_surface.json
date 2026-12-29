@@ -5557,6 +5557,11 @@
         "purchases[].mine": "boolean",
         "purchases[].task_id": "string",
         "purchases[].title": "string",
+        "recipient": "object|null",
+        "recipient.avatar_version": "number",
+        "recipient.email": "string",
+        "recipient.id": "string",
+        "recipient.name": "string",
         "reveal_on": "string"
       },
       "statuses": [
@@ -8128,6 +8133,11 @@
         "purchases[].mine": "boolean",
         "purchases[].task_id": "string",
         "purchases[].title": "string",
+        "recipient": "object|null",
+        "recipient.avatar_version": "number",
+        "recipient.email": "string",
+        "recipient.id": "string",
+        "recipient.name": "string",
         "reveal_on": "string"
       },
       "statuses": [
@@ -15413,6 +15423,11 @@
         "purchases[].mine": "boolean",
         "purchases[].task_id": "string",
         "purchases[].title": "string",
+        "recipient": "object|null",
+        "recipient.avatar_version": "number",
+        "recipient.email": "string",
+        "recipient.id": "string",
+        "recipient.name": "string",
         "reveal_on": "string"
       },
       "statuses": [
@@ -15435,6 +15450,11 @@
         "purchases[].mine": "boolean",
         "purchases[].task_id": "string",
         "purchases[].title": "string",
+        "recipient": "object|null",
+        "recipient.avatar_version": "number",
+        "recipient.email": "string",
+        "recipient.id": "string",
+        "recipient.name": "string",
         "reveal_on": "string"
       },
       "statuses": [

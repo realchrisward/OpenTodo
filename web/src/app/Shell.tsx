@@ -175,6 +175,7 @@ const ResurfaceView = lazy(() => import('./notes/ResurfaceView').then((m) => ({ 
 // The start guide (lean-chrome D5): its own chunk; it opens over the Inbox once per account, or from Settings.
 const FirstRunGuide = lazy(() => import('./FirstRun').then((m) => ({ default: m.FirstRunGuide })))
 // Habits (habits-home D9): the screen and the New habit form load on first use.
+const GiftsPage = lazy(() => import('./gifts/GiftsPage'))
 const HabitsScreen = lazy(() => import('./habits/HabitsScreen'))
 const GoalsScreen = lazy(() => import('./goals/GoalsScreen'))
 const PeopleScreen = lazy(() => import('./people/PeopleScreen'))
@@ -523,7 +524,7 @@ export function Shell({ user, onLogout }: { user: User; onLogout: () => void }) 
             <Suspense fallback={null}><NextActions /></Suspense>
           ) : route.view === 'waiting' ? (
             <Suspense fallback={null}><WaitingView /></Suspense>
-          ) : route.view === 'habits' ? <Suspense fallback={null}>{phoneUi ? <PhoneHabits id={route.id} partner={route.partner} /> : <HabitsScreen id={route.id} partner={route.partner} />}</Suspense> : route.view === 'goals' ? <Suspense fallback={null}><GoalsScreen id={route.id} /></Suspense> : route.view === 'people' ? <Suspense fallback={SCREEN_LOADING}><PeopleScreen id={route.id} /></Suspense> : route.view === 'stats' ? (
+          ) : route.view === 'gifts' ? <Suspense fallback={SCREEN_LOADING}><GiftsPage id={route.id} /></Suspense> : route.view === 'habits' ? <Suspense fallback={null}>{phoneUi ? <PhoneHabits id={route.id} partner={route.partner} /> : <HabitsScreen id={route.id} partner={route.partner} />}</Suspense> : route.view === 'goals' ? <Suspense fallback={null}><GoalsScreen id={route.id} /></Suspense> : route.view === 'people' ? <Suspense fallback={SCREEN_LOADING}><PeopleScreen id={route.id} /></Suspense> : route.view === 'stats' ? (
             <Suspense fallback={<p className="px-4 py-6 text-body text-muted" role="status">{t('Loading statistics…')}</p>}><StatsView /></Suspense>
           ) : route.view === 'focus' ? (
             <Suspense fallback={null}><FocusView id={route.id} /></Suspense>

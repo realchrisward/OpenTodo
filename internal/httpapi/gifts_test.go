@@ -98,6 +98,9 @@ func TestGiftPurchases(t *testing.T) {
 	expect(t, ge.bob, "PUT", item, nil, 200, "") // again: still theirs
 	expect(t, ge.carol, "PUT", item, nil, 409, "already_purchased")
 	expect(t, ge.carol, "DELETE", item, nil, 403, "forbidden")
+	if r := ge.read(ge.carol)["recipient"].(map[string]any); r["name"] != "alice" {
+		t.Fatalf("the list is for %v", r)
+	}
 	got := ge.read(ge.carol)["purchases"].([]any)
 	if len(got) != 1 || got[0].(map[string]any)["buyer"].(map[string]any)["name"] != "bob" || got[0].(map[string]any)["mine"] != false {
 		t.Fatalf("carol sees %v", got)

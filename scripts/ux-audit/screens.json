@@ -521,6 +521,15 @@
   "story": "Screens/Statistics charts"
  },
  {
+  "id": "gift-list",
+  "route": "gifts",
+  "kind": "screen",
+  "seed": "layout-check",
+  "frequency": "rare",
+  "core": false,
+  "story": "Screens/Gift list"
+ },
+ {
   "id": "habits",
   "route": "habits",
   "kind": "screen",

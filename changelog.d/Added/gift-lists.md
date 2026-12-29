@@ -1,0 +1,1 @@
+- **Gift lists.** The owner of a project can turn it into a gift list from the project menu. The people it is shared with mark what they bought and see each other’s marks; the owner sees them only from the reveal date they chose.

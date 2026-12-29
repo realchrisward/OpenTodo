@@ -1,4 +1,5 @@
 import type { PersonInput } from './personActions'
+import type { GiftList } from './gifts'
 import type { HabitMessage, HabitPartnerMode, HabitPartners } from './habitPartners'
 import { errorMessage } from './i18n/errors'
 import { t } from './i18n/catalog'
@@ -380,6 +381,14 @@ export const api = {
   cancelProjectInvitation: (projectId: string, invitationId: string) =>
     request<void>('DELETE', `/api/v1/projects/${encodeURIComponent(projectId)}/member-invitations/${encodeURIComponent(invitationId)}`),
   // Membership invitations sent to this account (member-add-consent).
+  // Gift lists (gift-lists): server state, every answer the whole list as the caller may see it.
+  getGifts: (projectId: string) => request<GiftList>('GET', `/api/v1/projects/${encodeURIComponent(projectId)}/gifts`),
+  setGifts: (projectId: string, active: boolean, revealOn: string) =>
+    request<GiftList>('PUT', `/api/v1/projects/${encodeURIComponent(projectId)}/gifts`, { active, reveal_on: revealOn }),
+  buyGift: (projectId: string, taskId: string) =>
+    request<GiftList>('PUT', `/api/v1/projects/${encodeURIComponent(projectId)}/gifts/${encodeURIComponent(taskId)}`, {}),
+  returnGift: (projectId: string, taskId: string) =>
+    request<GiftList>('DELETE', `/api/v1/projects/${encodeURIComponent(projectId)}/gifts/${encodeURIComponent(taskId)}`),
   // Habit partners (habit-partners): server state, every answer the caller's whole list.
   listHabitPartners: () => request<HabitPartners>('GET', '/api/v1/habit-partners'),
   inviteHabitPartner: (habitId: string, email: string, mode: HabitPartnerMode) =>

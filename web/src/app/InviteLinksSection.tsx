@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { Button, ConfirmDialog, ErrorText, Select, useCopy } from '../ui'
 import { Tooltip } from '../ui'
 import { api, ApiError, isNetworkError, isUnreachable } from '../lib/api'
+import { useGiftList } from '../lib/gifts'
 import { useOnline } from '../lib/online'
 import { useOutgoingEmail } from '../lib/outgoingEmail'
 import { grantableRoles } from '../lib/sharing'
@@ -159,7 +160,9 @@ export function InviteLinksSection({ projectId, myRole, onError }: { projectId: 
   const online = useOnline()
   const roles = grantableRoles(myRole)
   const [open, setOpen] = useState(false)
-  const [role, setRole] = useState<ProjectRole>('editor')
+  const gifts = useGiftList(projectId)
+  const [chosenRole, setRole] = useState<ProjectRole | null>(null)
+  const role = chosenRole ?? (gifts?.active ? 'viewer' : 'editor')
   const [email, setEmail] = useState('')
   const [hours, setHours] = useState(168)
   const mail = useOutgoingEmail()

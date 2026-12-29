@@ -10,6 +10,8 @@ import { Skeleton, type ActionGroup, type ActionItem } from '../../ui'
 import { useMembership, useProjects, useUserPrefsRow } from '../../lib/localData'
 import { billingOn } from '../../lib/billing'
 import { useProjectPrefsRow } from '../../lib/liveData'
+import { useGiftList, useGiftRefresh } from '../../lib/gifts'
+import { useDemo } from '../../lib/demo'
 import { setFavourite } from '../../lib/favourites'
 import { t } from '../../lib/i18n'
 import { canEditProject, canManageMembers } from '../../lib/sharing'
@@ -70,6 +72,11 @@ export function useProjectMenu(project: Project, o: { userId?: string; rename: (
   const prefs = useUserPrefsRow()
   const projectPrefs = useProjectPrefsRow(active ? project.id : null)
   const reviewEvery = projectPrefs?.review_every
+  // Gift list (gift-lists): for the owner always, for the others once the project is one.
+  const demo = !!useDemo()
+  const gifts = useGiftList(project.id)
+  useGiftRefresh(project.id, active && !!membership && !demo)
+  const giftItem = !demo && (gifts?.active || gifts?.for_me || (role === 'owner' && !gifts?.recipient))
   const connected = useConnected('project', active ? project.id : undefined)
   const assistantAvailable = !!useAssistantStatus()?.available
   const occupant = usePanelOccupantKey()
@@ -84,6 +91,7 @@ export function useProjectMenu(project: Project, o: { userId?: string; rename: (
   const panels: ActionGroup = { items: [
     { kind: 'action', id: 'activity', label: t('Activity'), icon: 'history', shortcut: keysOf('project.activity'), onSelect: showActivity },
     { kind: 'action', id: 'history', label: t('History'), icon: 'rotate-ccw', onSelect: showHistory },
+    ...(giftItem ? [{ kind: 'action' as const, id: 'gifts', label: t('Gift list'), icon: 'gift' as const, onSelect: () => navigate({ view: 'gifts', id: project.id }) }] : []),
     // What links with the project (notes-graph D3), offered while something does.
     ...(connected ? [{ kind: 'action' as const, id: 'connections', label: t('Show connections'), icon: 'waypoints' as const, onSelect: () => openConnections('project', project.id) }] : []),
     // The project's routines on the Routines page (routines-shared D12).
@@ -108,5 +116,5 @@ export function useProjectMenu(project: Project, o: { userId?: string; rename: (
   </Suspense></PanelBoundary>
   // Share project, or Members for a role that only sees them: the header's button, as a menu item (#1905).
   const shareItem: ActionItem = { kind: 'action', id: 'share', label: canManageMembers(role) ? t('Share project…') : t('Members'), icon: 'users', onSelect: () => setSharing(true) }
-  return { groups, dialogs, membership, role, editable, shareItem, share: (section?: 'public') => setSharing(section ?? true), fields: () => setDialog('fields'), activity: showActivity }
+  return { groups, dialogs, membership, gifts, role, editable, shareItem, share: (section?: 'public') => setSharing(section ?? true), fields: () => setDialog('fields'), activity: showActivity }
 }

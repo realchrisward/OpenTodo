@@ -31,6 +31,7 @@ export const ROUTE_SCREENS: Record<Route['view'], string | null> = {
   completed: 'completed',
   assigned: 'assigned',
   project: 'project',
+  gifts: 'gift-list',
   task: 'task-panel',
   label: 'label',
   labels: 'labels',

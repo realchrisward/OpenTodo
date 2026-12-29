@@ -36564,7 +36564,7 @@
     },
     "/api/v1/projects/{id}/gifts": {
       "get": {
-        "description": "the project's [gift list](https://open-todo.app/docs/api/#gift-lists): `{active, reveal_on, for_me, hidden, purchases}`\n\nNeeds a session; tokens are refused.",
+        "description": "the project's [gift list](https://open-todo.app/docs/api/#gift-lists): `{active, reveal_on, recipient, for_me, hidden, purchases}`\n\nNeeds a session; tokens are refused.",
         "externalDocs": {
           "url": "https://open-todo.app/docs/api/#tasks-projects-and-other-synced-data"
         },
@@ -36601,6 +36601,12 @@
                       "title": "Buy paint for the fence"
                     }
                   ],
+                  "recipient": {
+                    "avatar_version": 1,
+                    "email": "ada@example.com",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Ada"
+                  },
                   "reveal_on": "example"
                 },
                 "schema": {
@@ -36661,6 +36667,26 @@
                       },
                       "type": "array"
                     },
+                    "recipient": {
+                      "properties": {
+                        "avatar_version": {
+                          "type": "number"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "reveal_on": {
                       "type": "string"
                     }
@@ -36670,6 +36696,7 @@
                     "for_me",
                     "hidden",
                     "purchases",
+                    "recipient",
                     "reveal_on"
                   ],
                   "type": "object"
@@ -36762,6 +36789,12 @@
                       "title": "Buy paint for the fence"
                     }
                   ],
+                  "recipient": {
+                    "avatar_version": 1,
+                    "email": "ada@example.com",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Ada"
+                  },
                   "reveal_on": "example"
                 },
                 "schema": {
@@ -36822,6 +36855,26 @@
                       },
                       "type": "array"
                     },
+                    "recipient": {
+                      "properties": {
+                        "avatar_version": {
+                          "type": "number"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "reveal_on": {
                       "type": "string"
                     }
@@ -36831,6 +36884,7 @@
                     "for_me",
                     "hidden",
                     "purchases",
+                    "recipient",
                     "reveal_on"
                   ],
                   "type": "object"
@@ -36905,6 +36959,12 @@
                       "title": "Buy paint for the fence"
                     }
                   ],
+                  "recipient": {
+                    "avatar_version": 1,
+                    "email": "ada@example.com",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Ada"
+                  },
                   "reveal_on": "example"
                 },
                 "schema": {
@@ -36965,6 +37025,26 @@
                       },
                       "type": "array"
                     },
+                    "recipient": {
+                      "properties": {
+                        "avatar_version": {
+                          "type": "number"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "reveal_on": {
                       "type": "string"
                     }
@@ -36974,6 +37054,7 @@
                     "for_me",
                     "hidden",
                     "purchases",
+                    "recipient",
                     "reveal_on"
                   ],
                   "type": "object"
@@ -37046,6 +37127,12 @@
                       "title": "Buy paint for the fence"
                     }
                   ],
+                  "recipient": {
+                    "avatar_version": 1,
+                    "email": "ada@example.com",
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "name": "Ada"
+                  },
                   "reveal_on": "example"
                 },
                 "schema": {
@@ -37106,6 +37193,26 @@
                       },
                       "type": "array"
                     },
+                    "recipient": {
+                      "properties": {
+                        "avatar_version": {
+                          "type": "number"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "reveal_on": {
                       "type": "string"
                     }
@@ -37115,6 +37222,7 @@
                     "for_me",
                     "hidden",
                     "purchases",
+                    "recipient",
                     "reveal_on"
                   ],
                   "type": "object"

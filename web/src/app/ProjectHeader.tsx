@@ -135,6 +135,8 @@ export function ProjectHeader({ project, userId, actions, display, menuGroups, s
         </span>
       )}
       {membership && <span className="text-meta text-muted" data-project-members>{t('{n, plural, one {# member} other {# members}}', { n: membership.members.length })}</span>}
+      {/* gift-lists: where members mark what they bought, so nobody ticks an item its recipient sees. */}
+      {menu.gifts?.active && <button type="button" className="touch-target inline-flex items-center gap-1 rounded-chip bg-sunken px-1.5 py-0.5 text-meta text-default hover:bg-selected" onClick={() => navigate({ view: 'gifts', id: project.id })} data-project-gifts><Icon name="gift" size="xs" />{t('Gift list')}</button>}
       {role === 'viewer' && <span role="note" className="rounded-chip bg-sunken px-1.5 py-0.5 text-meta text-muted">{t('Read-only')}</span>}
       {/* project-review-cadence: the shared status, inside the existing lead line. */}
       {inMaintenance(project) && <span role="note" data-project-maintenance className="inline-flex items-center gap-1 rounded-chip bg-sunken px-1.5 py-0.5 text-meta text-muted"><Icon name="wrench" size="xs" />{t('In maintenance')}</span>}

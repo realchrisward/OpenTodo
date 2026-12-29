@@ -29,6 +29,8 @@ export type Route =
   | { view: 'completed' }
   | { view: 'assigned' }
   | { view: 'project'; id: string }
+  // A project's gift list (gift-lists): /project/<id>/gifts.
+  | { view: 'gifts'; id: string }
   | { view: 'task'; id: string; asTask?: boolean }
   | { view: 'label'; id: string }
   | { view: 'labels' }
@@ -107,7 +109,7 @@ export type Route =
 export const VIEW_QUICK_ADD: Readonly<Record<Route['view'], boolean>> = {
   inbox: true, today: true, upcoming: true, someday: true, anytime: true,
   day: true, week: true, month: true, quarter: true, plan: true,
-  completed: true, assigned: true, project: true, task: true, label: true, labels: true,
+  completed: true, assigned: true, project: true, gifts: false, task: true, label: true, labels: true,
   places: true, place: true, nearby: false, projects: true, filter: true, views: true, view: true,
   triage: false, review: true, waiting: true, focus: false, notes: true,
   rules: false, settings: false, 'theme-editor': false, import: false, help: false,
@@ -317,6 +319,7 @@ export function parseRoute(pathname: string): Route {
       // The address before views-and-display, replaced by /views/<id>.
       return parts[1] ? { view: 'view', id: parts[1] } : { view: 'views' }
     case 'project':
+      if (parts[1] && parts[2] === 'gifts') return { view: 'gifts', id: parts[1] }
       return parts[1] ? { view: 'project', id: parts[1] } : { view: 'inbox' }
     case 'task':
       // The expanded task page (ux-overhaul, app-shell "Panel width and expansion").
@@ -420,6 +423,8 @@ export function routePath(r: Route): string {
       return r.period ? `/stats?period=${r.period}` : '/stats'
     case 'task':
       return `/task/${r.id}${r.asTask ? '?as=task' : ''}`
+    case 'gifts':
+      return `/project/${r.id}/gifts`
     case 'project':
     case 'label':
       return `/${r.view}/${r.id}`
