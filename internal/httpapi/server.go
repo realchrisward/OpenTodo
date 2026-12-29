@@ -24,6 +24,7 @@ import (
 	"github.com/OpenTodoApp/opentodo/internal/config"
 	"github.com/OpenTodoApp/opentodo/internal/demo"
 	"github.com/OpenTodoApp/opentodo/internal/email"
+	"github.com/OpenTodoApp/opentodo/internal/gifts"
 	"github.com/OpenTodoApp/opentodo/internal/httpapi/httpx"
 	"github.com/OpenTodoApp/opentodo/internal/httpapi/maproutes"
 	"github.com/OpenTodoApp/opentodo/internal/httpapi/speech"
@@ -264,6 +265,9 @@ type Server struct {
 	// partners are the habit partners and their cheers (OpenSpec change
 	// habit-partners); see habitpartners.go.
 	partners *partners.Service
+	// gifts are the gift lists and what was bought (OpenSpec change gift-lists);
+	// see gifts.go.
+	gifts *gifts.Service
 	// demo is set on a demo instance (OpenSpec `demo-mode`); see demo.go.
 	demo *demo.Service
 	// assistant is the in-app assistant (OpenSpec `in-app-assistant`); see

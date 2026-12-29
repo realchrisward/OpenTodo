@@ -177,6 +177,16 @@ func habitPartners(p string) bool {
 	return len(parts) >= 2 && parts[1] == "partners"
 }
 
+// projectGifts matches /api/v1/projects/{id}/gifts[/...] (OpenSpec change gift-lists).
+func projectGifts(p string) bool {
+	rest, ok := strings.CutPrefix(p, "/api/v1/projects/")
+	if !ok {
+		return false
+	}
+	parts := strings.Split(rest, "/")
+	return len(parts) >= 2 && parts[1] == "gifts"
+}
+
 // demoRules is the lock-down list of design D4. Everything not listed (tasks,
 // projects, labels, views, sections, reminders, comments, sync, export, trash,
 // history, notifications) works as usual; rate limits stay in place.
@@ -222,6 +232,8 @@ var demoRules = []demoRule{
 	{"Your apps", true, exact("/api/v1/apps/self")},
 	// Partners join two accounts (habit-partners): every method.
 	{"Habit partners", false, habitPartners},
+	// Purchases pass between two accounts (gift-lists): every method.
+	{"Gift lists", false, projectGifts},
 	// Public links publish data to anyone (public-links D9): every method.
 	{"Public links", false, projectPublicLinks},
 	{"Public links", false, prefix("/api/v1/public")},

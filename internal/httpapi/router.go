@@ -176,6 +176,8 @@ func (s *Server) registerFeatureRoutes(mux *routes) {
 	s.registerPeopleRoutes(mux)
 	// Partners who see a habit and cheer (OpenSpec change habit-partners).
 	s.registerHabitPartnerRoutes(mux)
+	// Gift lists (OpenSpec change gift-lists).
+	s.registerGiftRoutes(mux)
 	// End-to-end encryption (OpenSpec `e2ee`): wrapped key record and history purge.
 	s.registerEncryptionRoutes(mux)
 	// Read-only MCP endpoint and its owner toggle (OpenSpec `mcp-server`).

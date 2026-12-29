@@ -237,7 +237,10 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 	if err := migrateWorkspaces(ctx, db); err != nil {
 		return err
 	}
-	return addColumns(ctx, db, lateColumns)
+	if err := addColumns(ctx, db, lateColumns); err != nil {
+		return err
+	}
+	return createGiftTables(ctx, db)
 }
 
 type migration struct {
