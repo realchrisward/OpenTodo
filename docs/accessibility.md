@@ -142,6 +142,7 @@ The automated gate runs on every pull request; "not toured" screens are only rea
 | `review` | core | pass | 2 of 6 passes done, 4 pending |
 | `review-close` | core | pass | 2 of 6 passes done, 4 pending |
 | `stats` | core | pass | 2 of 6 passes done, 4 pending |
+| `gift-list` | rare | not toured (see note) | not in the manual audit |
 | `habits` | rare | pass | not in the manual audit |
 | `habit` | rare | pass | not in the manual audit |
 | `partner` | rare | pass | not in the manual audit |

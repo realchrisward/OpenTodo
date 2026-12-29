@@ -3,11 +3,13 @@ title: Gift lists
 summary: "Share a wishlist whose buyers mark what they bought, while the person it is for sees nothing until the reveal date."
 audience: user
 section: Guides
-specs: [gift-lists]
+specs: [project-sharing]
 screens: [gift-list]
 order: 54
 ---
 # Gift lists
+
+<picture><source srcset="images/gift-lists-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/gift-lists-light.webp" alt="Gifts for Bob Okafor: five items, one marked purchased by you, the others with a Mark purchased button, and a line saying until when Bob sees nothing."></picture>
 
 A gift list is a project others buy from. They mark what they bought, so nobody buys a gift twice, and the person it is for sees it only from a date they choose.
 

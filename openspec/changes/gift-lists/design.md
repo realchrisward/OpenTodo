@@ -43,7 +43,7 @@ Gift lists open on their own web page. The phone apps draw some task lists nativ
 
 ### D9. The page, drawn before it is built
 
-`Proposals/gift-lists` in the workbench: **A: One list** keeps the list's order with a button on each item, **B: Grouped** splits what is left to buy from what is bought. **The person it is for** is the same in both. The choice is recorded here once made.
+`Proposals/gift-lists` in the workbench: **A: One list** keeps the list's order with a button on each item, **B: Grouped** splits what is left to buy from what is bought. **The person it is for** is the same in both. A was built first: B's checkboxes look like the task ticks the recipient can see. The person who runs this copy has not confirmed the choice yet, so the drawing stays.
 
 ## Data model
 

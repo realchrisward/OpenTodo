@@ -527,6 +527,9 @@
   "seed": "layout-check",
   "frequency": "rare",
   "core": false,
+  "layoutCheck": null,
+  "layoutCheckReason": "a form or a plain list of rows in the form width, checked by its stories; it needs a project and a second account",
+  "tour": false,
   "story": "Screens/Gift list"
  },
  {

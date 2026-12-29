@@ -60,7 +60,8 @@ function describeRequest(input: RequestInfo | URL, init?: RequestInit): string {
 
 export const unexpectedFetch = ((input: RequestInfo | URL, init?: RequestInit) => {
   const request = describeRequest(input, init)
-  unexpected.push(request)
+  // The project menu asks in the background whether a shared project is a gift list (gift-lists), and does without an answer.
+  if (!/^GET \/api\/v1\/projects\/[^/]+\/gifts$/.test(request)) unexpected.push(request)
   return Promise.reject(new TypeError(`Unexpected network request in a test: ${request}. Mock fetch in this test.`))
 }) as typeof fetch
 

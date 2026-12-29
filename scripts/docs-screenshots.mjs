@@ -1300,6 +1300,26 @@ const shots = [
     }
     await go(p, plainBase, `/habits/with/${id}`, () => p.locator('[data-two-rings="joined"]').waitFor()); await settle(p, 600)
   }, async after(p) { await p.endPartners() } },
+  // Gift lists (gift-lists): Bob's list as Ada, who bought one thing; deleted after each shot.
+  { name: 'gift-lists', server: P, async run(p, { ctx }) {
+    const caller = (c) => async (method, path, data) => {
+      const r = await c.request.fetch(plainBase + path, { method, headers: { Origin: plainBase }, data })
+      if (!r.ok()) throw new Error(`${method} ${path} → ${r.status()} ${await r.text()}`)
+      const t = await r.text(); return t ? JSON.parse(t) : null
+    }
+    const bc = await browser.newContext({ timezoneId: 'UTC', locale: 'en-GB' })
+    const ada = caller(ctx); const bob = caller(bc)
+    await bob('POST', '/api/v1/auth/login', { email: 'bob@example.com', password: PASSWORD })
+    const { id } = await bob('POST', '/api/v1/projects', { name: 'Bob’s wishlist' })
+    const items = []
+    for (const title of ['Wool blanket, dark green', 'Cast iron pan', 'The Overstory, paperback', 'Bird feeder', 'Board game for four']) items.push((await bob('POST', '/api/v1/tasks', { title, project_id: id })).id)
+    await bob('PUT', `/api/v1/projects/${id}/gifts`, { active: true, reveal_on: `${new Date().getUTCFullYear() + 1}-12-25` })
+    await bob('POST', `/api/v1/projects/${id}/members`, { email: 'ada@example.com', role: 'viewer' })
+    for (const i of (await ada('GET', '/api/v1/me/member-invitations')).invitations) await ada('POST', `/api/v1/me/member-invitations/${i.id}/accept`, {})
+    await ada('PUT', `/api/v1/projects/${id}/gifts/${items[1]}`, {})
+    p.endGifts = async () => { await bob('DELETE', `/api/v1/projects/${id}`); await bc.close() }
+    await go(p, plainBase, `/project/${id}/gifts`, () => p.locator('[data-gift-return]').waitFor()); await settle(p, 600)
+  }, async after(p) { await p.endGifts() } },
   // Targets and amounts (habit-targets): Gym three times a week, Water eight glasses.
   { name: 'habit-targets', server: P, async run(p, { ctx }) {
     await targetsScene(ctx)
