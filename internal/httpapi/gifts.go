@@ -1,11 +1,8 @@
 package httpapi
 
 import (
-	"encoding/csv"
 	"errors"
 	"net/http"
-	"strings"
-	"time"
 
 	"github.com/OpenTodoApp/opentodo/internal/gifts"
 	opsync "github.com/OpenTodoApp/opentodo/internal/sync"
@@ -22,7 +19,6 @@ func (s *Server) registerGiftRoutes(mux *routes) {
 	person := signedIn.SessionOnly().DemoDenied()
 	mux.handle("GET /api/v1/projects/{id}/gifts", person, s.handleGetGifts)
 	mux.handle("PUT /api/v1/projects/{id}/gifts", person, s.handlePutGifts)
-	mux.handle("GET /api/v1/projects/{id}/gifts/export", person, s.handleExportGifts)
 	mux.handle("PUT /api/v1/projects/{id}/gifts/{taskId}", person, s.handleBuyGift)
 	mux.handle("DELETE /api/v1/projects/{id}/gifts/{taskId}", person, s.handleReturnGift)
 }
@@ -229,39 +225,4 @@ func (s *Server) handleReturnGift(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.writeGifts(w, r, l, true)
-}
-
-// handleExportGifts downloads the purchases as CSV.
-func (s *Server) handleExportGifts(w http.ResponseWriter, r *http.Request) {
-	l, exists, _, _, ok := s.giftProject(w, r)
-	if !ok {
-		return
-	}
-	if !exists {
-		s.giftError(w, gifts.ErrNotGiftList)
-		return
-	}
-	ctx := r.Context()
-	list, err := s.gifts.Purchases(ctx, l, userFrom(ctx).ID, s.seriesToday(ctx, l.RecipientID))
-	if err != nil {
-		s.giftError(w, err)
-		return
-	}
-	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-	w.Header().Set("Content-Disposition", `attachment; filename="gifts.csv"`)
-	out := csv.NewWriter(w)
-	_ = out.Write([]string{"item", "buyer", "date"})
-	zone := s.tzLocation(ctx, userFrom(ctx).ID)
-	for _, p := range list {
-		_ = out.Write([]string{csvText(p.Title), csvText(p.BuyerName), time.UnixMilli(p.CreatedAt).In(zone).Format(time.DateOnly)})
-	}
-	out.Flush()
-}
-
-// csvText keeps a spreadsheet from running a title as a formula.
-func csvText(v string) string {
-	if v != "" && strings.ContainsRune("=+-@\t\r", rune(v[0])) {
-		return "'" + v
-	}
-	return v
 }

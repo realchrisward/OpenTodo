@@ -92,4 +92,4 @@ A member who can see a list's purchases SHALL be able to download them.
 
 #### Scenario: The recipient exports early
 - **WHEN** the recipient looks for the download before the reveal date
-- **THEN** it is not offered, and the server answers 403
+- **THEN** it is not offered, and the server has sent their device no purchases to put in it

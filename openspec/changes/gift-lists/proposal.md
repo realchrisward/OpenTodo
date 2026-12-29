@@ -11,7 +11,7 @@ People share wishlists so that others can buy from them. Buyers need to see what
 - Until the reveal date the recipient is told nothing about purchases: no mark, no count, no notification, and no difference in any answer the server gives them.
 - From the reveal date the recipient sees what was bought and by whom.
 - Members other than the recipient can export the purchases they can see.
-- Gift lists sit behind a feature switch, off for new accounts.
+- Nothing changes in a project until its owner turns the gift list on from the project menu, so there is no separate feature switch.
 
 No new environment variable. No change to the op log. No dependency.
 

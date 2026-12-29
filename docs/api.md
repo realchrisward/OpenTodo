@@ -272,6 +272,10 @@ Auth column: **none** = public; **yes** = any session or token (a `read` token o
 | GET | `/api/v1/projects/{id}/public-links` | owner, admin of the project | active public links `{links:[…]}`, see [Public links](#public-links) |
 | POST | `/api/v1/projects/{id}/public-links` | owner, admin of the project, fresh | `{rights, name?, layout?, expiresInDays?}` → 201 the link with `link` (shown once) |
 | DELETE | `/api/v1/projects/{id}/public-links/{linkId}` | owner, admin of the project | revoke → 204 |
+| GET | `/api/v1/projects/{id}/gifts` | session, member | the project's [gift list](#gift-lists): `{active, reveal_on, for_me, hidden, purchases}` |
+| PUT | `/api/v1/projects/{id}/gifts` | session, owner to turn on, then the person it is for | `{active, reveal_on}` → 200 the gift list; 400 `bad_reveal_date`, 409 `reveal_only_later` |
+| PUT | `/api/v1/projects/{id}/gifts/{taskId}` | session, member | mark an item purchased, viewers included → 200 the gift list; 403 for the person the list is for, 409 `already_purchased`, `not_a_gift_list` |
+| DELETE | `/api/v1/projects/{id}/gifts/{taskId}` | session, the buyer | take your own mark back → 200 the gift list |
 | GET | `/api/v1/public/{token}` | none | a public list `{projectName, projectColor, rights, sections, tasks, serverTime}` |
 | POST | `/api/v1/public/{token}/tick` | none (a `tick` link) | `{taskId, completed}` → `{taskId, completed_at}` |
 | POST | `/api/v1/tasks/{id}/page` | the task's owner, owner or admin of its project; fresh; full token | `{rights, label?, expiresInDays?, includeMap?, snapshot?, wrappedKey?}` → 201 the page with `link` (shown once), see [Task pages](#task-pages) |
@@ -2012,6 +2016,14 @@ curl -sS -X POST "$OT/api/v1/habits/<habit>/log" -H "Authorization: Bearer $TOKE
 # 200 {"habit":{"id":"<habit>","kept":6,"kept_of":7,"strength":71,"streak":4,…},"days":[…],"server_time":"…"}
 ```
 
+### Gift lists
+
+A gift list (OpenSpec `gift-lists`) is a project whose members mark what they bought, for someone who sees it later. The owner who turns it on is the person it is for, and stays so when the project changes owner. Purchases are server state, never in the operation log, history or the account export. Every route needs a session: an API token of any scope is refused with 403, and so is a demo instance (`demo_restricted`). Someone who is not a member gets `404 not_found`.
+
+`active` says whether the list is on, `reveal_on` is a `YYYY-MM-DD` date (empty for a project that never was a gift list) and `for_me` says the list is yours. An entry of `purchases` is `{task_id, title, buyer, mine, created_at}`, where `buyer` is `{id, name, avatar_version}`, or `null` once that account is deleted, and `title` is the item's name when it was marked.
+
+Until `reveal_on` starts in their own time zone, the person the list is for gets `hidden: true` and no purchases, the same answer whether or not anything was bought. The date must be after today; once the project has been shared it only moves later. Turning the list off keeps purchases hidden until the date.
+
 ### Habit partners
 
 A partner (OpenSpec `habit-partners`) is someone who sees one of your habits and cheers. In `watch` only the inviter does the habit; in `together` each person does a habit of their own. Partnerships and cheers are server state, never in the operation log or the export. Every route needs a session: an API token of any scope is refused with 403, and so is a demo instance (`demo_restricted`). A partnership of other people answers `404 not_found`.
@@ -3022,6 +3034,10 @@ Every error answers `{"error":{"code","message"}}`; some validation errors add `
 | `habit_shared` | 409 | inviting a partner to a habit in a shared project, whose members already see it |
 | `nothing_to_do` | 409 | a cheer when the partner does no habit here, or a wave when nothing is left to do today |
 | `already_waved` | 409 | a second wave on the same habit and day |
+| `not_a_gift_list` | 409 | marking an item in a project that is not a gift list |
+| `bad_reveal_date` | 400 | a gift list's reveal date that is not after today |
+| `reveal_only_later` | 409 | an earlier reveal date for a gift list that has been shared |
+| `already_purchased` | 409 | marking an item another member already marked |
 | `outlook_needs_https` | 409 | `GET /outlook/manifest.xml` when the server's address is not https: Outlook loads add-ins only from https |
 | `series_date_taken` | 409 | a write that moves a repeating task's `due` onto a date that already has one of its occurrences (done, skipped or moved); the message names the date and which, and nothing is applied. See [recurrence](recurrence.md#moving-a-series-onto-a-recorded-date) |
 | `too_large` | 413, 400 | 413: a JSON request body over its limit (4 MB unless the route says otherwise); `/mcp` body over 1 MB; an assistant turn over 256 KB or 40 messages; import file over `OPENTODO_IMPORT_MAX_MB` or 50,000 rows, a CSV field over 1 MiB, a CSV record over 4 MiB or 1,000 fields, or JSON nested over 256 levels. 400: an [away period](#away) that would make more than 20,000 changes |

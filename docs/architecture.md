@@ -144,6 +144,7 @@ The jobs:
 | `web` | Embeds the Vite build (`internal/web/dist`) and serves it with SPA fallback and cache headers |
 | `notify` | Post-commit events for people: the `Sink` interface the sync service calls after a batch commits, and the in-app sink that stores `notifications` for assignments and mentions |
 | `partners` | Habit partners (habit-partners): who may see one of a person's habits, and the cheers, waves and sealed notes between the two. Server state, never ops; `agenttools.SharedHabits` computes what a partner sees |
+| `gifts` | Gift lists (gift-lists): whom a list is for, its reveal date and what was bought. Server state, never ops; the only reader of its tables, which refuses the recipient before the reveal |
 | `channels` | A person's delivery channels (ntfy, Pushover, Gotify, a signed webhook): a notify sink and a consumer of the reminder scheduler that queue one message per channel and firing, one worker through `outbound` with the webhooks' retries, secrets in `<data>/secrets/notification-channels.json`. See [notification-channels.md](notification-channels.md) |
 | `activity` | Pure derivation of attributed activity events from ops (fold by actor and entity within 5 s, classify by touched fields, page newest first); mirrored by `web/src/lib/activity.ts` and pinned by a shared fixture |
 | `webhook` | Maps observed changes to events, durable queue in SQLite, one worker with retries, HMAC signing, SSRF-safe HTTP client. See [webhooks.md](webhooks.md) |

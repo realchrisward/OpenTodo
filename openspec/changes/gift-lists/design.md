@@ -41,6 +41,10 @@ The purchase keeps the item's title from when it was marked. If the recipient de
 
 Gift lists open on their own web page. The phone apps draw some task lists natively from a fixed contract, so a mark on those rows would need new app releases.
 
+### D9. The page, drawn before it is built
+
+`Proposals/gift-lists` in the workbench: **A: One list** keeps the list's order with a button on each item, **B: Grouped** splits what is left to buy from what is bought. **The person it is for** is the same in both. The choice is recorded here once made.
+
 ## Data model
 
 Two tables. No op field and no Dexie entity in the op log.

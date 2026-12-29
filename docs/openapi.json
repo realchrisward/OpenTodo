@@ -134,6 +134,7 @@
                   "account_deactivated",
                   "account_locked",
                   "already_member",
+                  "already_purchased",
                   "already_undone",
                   "already_uploaded",
                   "already_waved",
@@ -148,6 +149,7 @@
                   "automations_off",
                   "bad_origin",
                   "bad_request",
+                  "bad_reveal_date",
                   "base_url_mismatch",
                   "base_url_required",
                   "body_changed",
@@ -242,6 +244,7 @@
                   "no_address_book",
                   "no_calendars",
                   "no_key",
+                  "not_a_gift_list",
                   "not_a_habit",
                   "not_a_member",
                   "not_acceptable",
@@ -285,6 +288,7 @@
                   "relay-off",
                   "relay-unreachable",
                   "reset_invalid",
+                  "reveal_only_later",
                   "routine_changed",
                   "routine_off",
                   "run_closed",
@@ -36556,6 +36560,586 @@
           "Tasks, projects and other synced data"
         ],
         "x-opentodo-policy": "signed-in"
+      }
+    },
+    "/api/v1/projects/{id}/gifts": {
+      "get": {
+        "description": "the project's [gift list](https://open-todo.app/docs/api/#gift-lists): `{active, reveal_on, for_me, hidden, purchases}`\n\nNeeds a session; tokens are refused.",
+        "externalDocs": {
+          "url": "https://open-todo.app/docs/api/#tasks-projects-and-other-synced-data"
+        },
+        "operationId": "getProjectsByIdGifts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "active": false,
+                  "for_me": false,
+                  "hidden": false,
+                  "purchases": [
+                    {
+                      "buyer": {
+                        "avatar_version": 1,
+                        "email": "ada@example.com",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Ada"
+                      },
+                      "created_at": 1794906000000,
+                      "mine": false,
+                      "task_id": "00000000-0000-4000-8000-000000000001",
+                      "title": "Buy paint for the fence"
+                    }
+                  ],
+                  "reveal_on": "example"
+                },
+                "schema": {
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "for_me": {
+                      "type": "boolean"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "purchases": {
+                      "items": {
+                        "properties": {
+                          "buyer": {
+                            "properties": {
+                              "avatar_version": {
+                                "type": "number"
+                              },
+                              "email": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "number"
+                          },
+                          "mine": {
+                            "type": "boolean"
+                          },
+                          "task_id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "buyer",
+                          "created_at",
+                          "mine",
+                          "task_id",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "reveal_on": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "for_me",
+                    "hidden",
+                    "purchases",
+                    "reveal_on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "List project gifts",
+        "tags": [
+          "Tasks, projects and other synced data"
+        ],
+        "x-opentodo-policy": "signed-in.session-only"
+      },
+      "put": {
+        "description": "`{active, reveal_on}` → 200 the gift list; 400 `bad_reveal_date`, 409 `reveal_only_later`\n\nNeeds a session; tokens are refused.",
+        "externalDocs": {
+          "url": "https://open-todo.app/docs/api/#tasks-projects-and-other-synced-data"
+        },
+        "operationId": "putProjectsByIdGifts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "active": false,
+                "reveal_on": "example"
+              },
+              "schema": {
+                "properties": {
+                  "active": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "reveal_on": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reveal_on"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "active": false,
+                  "for_me": false,
+                  "hidden": false,
+                  "purchases": [
+                    {
+                      "buyer": {
+                        "avatar_version": 1,
+                        "email": "ada@example.com",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Ada"
+                      },
+                      "created_at": 1794906000000,
+                      "mine": false,
+                      "task_id": "00000000-0000-4000-8000-000000000001",
+                      "title": "Buy paint for the fence"
+                    }
+                  ],
+                  "reveal_on": "example"
+                },
+                "schema": {
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "for_me": {
+                      "type": "boolean"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "purchases": {
+                      "items": {
+                        "properties": {
+                          "buyer": {
+                            "properties": {
+                              "avatar_version": {
+                                "type": "number"
+                              },
+                              "email": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "number"
+                          },
+                          "mine": {
+                            "type": "boolean"
+                          },
+                          "task_id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "buyer",
+                          "created_at",
+                          "mine",
+                          "task_id",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "reveal_on": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "for_me",
+                    "hidden",
+                    "purchases",
+                    "reveal_on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Update project gifts",
+        "tags": [
+          "Tasks, projects and other synced data"
+        ],
+        "x-opentodo-policy": "signed-in.session-only"
+      }
+    },
+    "/api/v1/projects/{id}/gifts/{taskId}": {
+      "delete": {
+        "description": "take your own mark back → 200 the gift list\n\nNeeds a session; tokens are refused.",
+        "externalDocs": {
+          "url": "https://open-todo.app/docs/api/#tasks-projects-and-other-synced-data"
+        },
+        "operationId": "deleteProjectsByIdGiftsByTaskId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "active": false,
+                  "for_me": false,
+                  "hidden": false,
+                  "purchases": [
+                    {
+                      "buyer": {
+                        "avatar_version": 1,
+                        "email": "ada@example.com",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Ada"
+                      },
+                      "created_at": 1794906000000,
+                      "mine": false,
+                      "task_id": "00000000-0000-4000-8000-000000000001",
+                      "title": "Buy paint for the fence"
+                    }
+                  ],
+                  "reveal_on": "example"
+                },
+                "schema": {
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "for_me": {
+                      "type": "boolean"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "purchases": {
+                      "items": {
+                        "properties": {
+                          "buyer": {
+                            "properties": {
+                              "avatar_version": {
+                                "type": "number"
+                              },
+                              "email": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "number"
+                          },
+                          "mine": {
+                            "type": "boolean"
+                          },
+                          "task_id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "buyer",
+                          "created_at",
+                          "mine",
+                          "task_id",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "reveal_on": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "for_me",
+                    "hidden",
+                    "purchases",
+                    "reveal_on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Delete a project gift",
+        "tags": [
+          "Tasks, projects and other synced data"
+        ],
+        "x-opentodo-policy": "signed-in.session-only"
+      },
+      "put": {
+        "description": "mark an item purchased, viewers included → 200 the gift list; 403 for the person the list is for, 409 `already_purchased`, `not_a_gift_list`\n\nNeeds a session; tokens are refused.",
+        "externalDocs": {
+          "url": "https://open-todo.app/docs/api/#tasks-projects-and-other-synced-data"
+        },
+        "operationId": "putProjectsByIdGiftsByTaskId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "active": false,
+                  "for_me": false,
+                  "hidden": false,
+                  "purchases": [
+                    {
+                      "buyer": {
+                        "avatar_version": 1,
+                        "email": "ada@example.com",
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "name": "Ada"
+                      },
+                      "created_at": 1794906000000,
+                      "mine": false,
+                      "task_id": "00000000-0000-4000-8000-000000000001",
+                      "title": "Buy paint for the fence"
+                    }
+                  ],
+                  "reveal_on": "example"
+                },
+                "schema": {
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "for_me": {
+                      "type": "boolean"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "purchases": {
+                      "items": {
+                        "properties": {
+                          "buyer": {
+                            "properties": {
+                              "avatar_version": {
+                                "type": "number"
+                              },
+                              "email": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "number"
+                          },
+                          "mine": {
+                            "type": "boolean"
+                          },
+                          "task_id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "buyer",
+                          "created_at",
+                          "mine",
+                          "task_id",
+                          "title"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "reveal_on": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "for_me",
+                    "hidden",
+                    "purchases",
+                    "reveal_on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Replace a project gift",
+        "tags": [
+          "Tasks, projects and other synced data"
+        ],
+        "x-opentodo-policy": "signed-in.session-only"
       }
     },
     "/api/v1/projects/{id}/grants": {

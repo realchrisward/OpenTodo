@@ -2214,6 +2214,10 @@
       "409",
       "listed"
     ],
+    "already_purchased": [
+      "409",
+      "listed"
+    ],
     "already_undone": [
       "409",
       "listed"
@@ -2267,6 +2271,10 @@
       "listed"
     ],
     "bad_request": [
+      "400",
+      "listed"
+    ],
+    "bad_reveal_date": [
       "400",
       "listed"
     ],
@@ -2650,6 +2658,10 @@
       "409",
       "listed"
     ],
+    "not_a_gift_list": [
+      "409",
+      "listed"
+    ],
     "not_a_habit": [
       "400",
       "listed"
@@ -2818,6 +2830,10 @@
     ],
     "reset_invalid": [
       "404",
+      "listed"
+    ],
+    "reveal_only_later": [
+      "409",
       "listed"
     ],
     "routine_changed": [
@@ -5525,6 +5541,28 @@
     "DELETE /api/v1/projects/{id}": {
       "policy": "signed-in"
     },
+    "DELETE /api/v1/projects/{id}/gifts/{taskId}": {
+      "policy": "signed-in.session-only",
+      "response": {
+        "active": "boolean",
+        "for_me": "boolean",
+        "hidden": "boolean",
+        "purchases": "array",
+        "purchases[].buyer": "object|null",
+        "purchases[].buyer.avatar_version": "number",
+        "purchases[].buyer.email": "string",
+        "purchases[].buyer.id": "string",
+        "purchases[].buyer.name": "string",
+        "purchases[].created_at": "number",
+        "purchases[].mine": "boolean",
+        "purchases[].task_id": "string",
+        "purchases[].title": "string",
+        "reveal_on": "string"
+      },
+      "statuses": [
+        "200"
+      ]
+    },
     "DELETE /api/v1/projects/{id}/grants/{groupId}": {
       "policy": "signed-in.full-tokens",
       "response": {
@@ -8069,6 +8107,28 @@
       "policy": "signed-in",
       "response": {
         "forms": "array"
+      },
+      "statuses": [
+        "200"
+      ]
+    },
+    "GET /api/v1/projects/{id}/gifts": {
+      "policy": "signed-in.session-only",
+      "response": {
+        "active": "boolean",
+        "for_me": "boolean",
+        "hidden": "boolean",
+        "purchases": "array",
+        "purchases[].buyer": "object|null",
+        "purchases[].buyer.avatar_version": "number",
+        "purchases[].buyer.email": "string",
+        "purchases[].buyer.id": "string",
+        "purchases[].buyer.name": "string",
+        "purchases[].created_at": "number",
+        "purchases[].mine": "boolean",
+        "purchases[].task_id": "string",
+        "purchases[].title": "string",
+        "reveal_on": "string"
       },
       "statuses": [
         "200"
@@ -15328,6 +15388,54 @@
       "response": {
         "inherited_from": "any",
         "kept_away": "boolean"
+      },
+      "statuses": [
+        "200"
+      ]
+    },
+    "PUT /api/v1/projects/{id}/gifts": {
+      "policy": "signed-in.session-only",
+      "request": {
+        "active": "boolean|null?",
+        "reveal_on": "string"
+      },
+      "response": {
+        "active": "boolean",
+        "for_me": "boolean",
+        "hidden": "boolean",
+        "purchases": "array",
+        "purchases[].buyer": "object|null",
+        "purchases[].buyer.avatar_version": "number",
+        "purchases[].buyer.email": "string",
+        "purchases[].buyer.id": "string",
+        "purchases[].buyer.name": "string",
+        "purchases[].created_at": "number",
+        "purchases[].mine": "boolean",
+        "purchases[].task_id": "string",
+        "purchases[].title": "string",
+        "reveal_on": "string"
+      },
+      "statuses": [
+        "200"
+      ]
+    },
+    "PUT /api/v1/projects/{id}/gifts/{taskId}": {
+      "policy": "signed-in.session-only",
+      "response": {
+        "active": "boolean",
+        "for_me": "boolean",
+        "hidden": "boolean",
+        "purchases": "array",
+        "purchases[].buyer": "object|null",
+        "purchases[].buyer.avatar_version": "number",
+        "purchases[].buyer.email": "string",
+        "purchases[].buyer.id": "string",
+        "purchases[].buyer.name": "string",
+        "purchases[].created_at": "number",
+        "purchases[].mine": "boolean",
+        "purchases[].task_id": "string",
+        "purchases[].title": "string",
+        "reveal_on": "string"
       },
       "statuses": [
         "200"
